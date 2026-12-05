@@ -10,7 +10,7 @@ A small full-stack web app. Users raise support tickets and an administrator man
 | **Auth** | JWT bearer tokens (PyJWT), passwords hashed with bcrypt |
 | **Tests** | pytest + FastAPI TestClient + mongomock (in-memory MongoDB) |
 
-![Admin dashboard](docs/screenshots/01-admin-dashboard.png)
+See [Screenshots](#screenshots) for the main workflows.
 
 ## Features
 
@@ -172,10 +172,20 @@ All routes except register and login need `Authorization: Bearer <token>`.
 
 ## Screenshots
 
-| | |
-|---|---|
-| ![User dashboard](docs/screenshots/02-user-dashboard.png) | ![Create ticket](docs/screenshots/03-create-ticket.png) |
-| ![Ticket detail (admin)](docs/screenshots/04-ticket-detail-admin.png) | ![Mobile](docs/screenshots/05-mobile-user-dashboard.png) |
+### Admin dashboard: all tickets, filters, search and inline status updates
+![Admin dashboard](docs/screenshots/01-admin-dashboard.png)
+
+### User dashboard: own tickets with status counts
+![User dashboard](docs/screenshots/02-user-dashboard.png)
+
+### Creating a ticket
+![Create ticket](docs/screenshots/03-create-ticket.png)
+
+### Ticket detail (admin view): status update with note and activity history
+![Ticket detail (admin)](docs/screenshots/04-ticket-detail-admin.png)
+
+### Mobile view
+<img src="docs/screenshots/05-mobile-user-dashboard.png" alt="Mobile user dashboard" width="320">
 
 ## Known limitations
 - **Logout is client-side.** The JWT is deleted from `localStorage` and isn't revoked on the server, so a copied token stays valid until it expires (24 h by default). Keeping the token in `localStorage` also exposes it to any XSS. An httpOnly cookie with refresh tokens would be safer.
