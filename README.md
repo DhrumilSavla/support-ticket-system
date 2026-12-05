@@ -184,8 +184,7 @@ All routes except register and login need `Authorization: Bearer <token>`.
 ### Ticket detail (admin view): status update with note and activity history
 ![Ticket detail (admin)](docs/screenshots/04-ticket-detail-admin.png)
 
-### Mobile view
-<img src="docs/screenshots/05-mobile-user-dashboard.png" alt="Mobile user dashboard" width="320">
+The layout is responsive: on phones the ticket table switches to stacked cards and the filters wrap onto separate rows.
 
 ## Known limitations
 - **Logout is client-side.** The JWT is deleted from `localStorage` and isn't revoked on the server, so a copied token stays valid until it expires (24 h by default). Keeping the token in `localStorage` also exposes it to any XSS. An httpOnly cookie with refresh tokens would be safer.
