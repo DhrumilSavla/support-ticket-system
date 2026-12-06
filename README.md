@@ -10,6 +10,16 @@ A small full-stack web app. Users raise support tickets and an administrator man
 | **Auth** | JWT bearer tokens (PyJWT), passwords hashed with bcrypt |
 | **Tests** | pytest + FastAPI TestClient + mongomock (in-memory MongoDB) |
 
+## Live demo
+
+| | |
+|---|---|
+| **App** | https://support-ticket-system-zeta.vercel.app |
+| **API** | https://support-ticket-system-js69.onrender.com |
+| **API docs (Swagger)** | https://support-ticket-system-js69.onrender.com/docs |
+
+Log in with the [demo credentials](#demo-credentials). The backend runs on Render's free plan and sleeps after 15 minutes without traffic, so the first request after that can take about a minute.
+
 See [Screenshots](#screenshots) for the main workflows.
 
 ## Features
@@ -50,8 +60,10 @@ frontend/
     context/           AuthContext (session), ToastContext (notifications)
     components/        Layout, route guards, ticket list/form/filters, badges, dialogs…
     pages/             Login, Register, Tickets (user + admin), New/Edit/Detail ticket
+  vercel.json          Vercel config (sends all routes to the React app)
   .env.example
 docs/screenshots/
+render.yaml            Render config for the backend
 ```
 
 ## Setup
@@ -92,6 +104,25 @@ In development, Vite proxies `/api` to `http://localhost:8000`, so you don't nee
 cd backend
 pytest
 ```
+
+## Deployment
+
+The live demo uses **Render** for the backend and **Vercel** for the frontend. Both deploy automatically from the `main` branch.
+
+**Backend (Render web service)**
+- Root directory: `backend`
+- Build command: `pip install -r requirements.txt`
+- Start command: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+- Environment variables: the same as `backend/.env.example`, plus `PYTHON_VERSION=3.13.5`. Set `CORS_ORIGINS` to the frontend URL.
+- `render.yaml` describes the same setup as a Render Blueprint.
+
+**Frontend (Vercel project)**
+- Root directory: `frontend` (Vercel detects Vite)
+- Environment variable: `VITE_API_URL` = the backend URL, without a trailing slash. It is read at build time, so redeploy after changing it.
+- `frontend/vercel.json` sends every route to `index.html`, so refreshing a page like `/tickets/<id>` works.
+
+**Database (MongoDB Atlas)**
+- Render's free plan has no fixed IP address, so Atlas Network Access must allow `0.0.0.0/0`.
 
 ## Database setup
 
@@ -192,4 +223,4 @@ The layout is responsive: on phones the ticket table switches to stacked cards a
 - Admins can't edit ticket content or delete tickets. They only change status, which matches the brief.
 - Users can't reopen a resolved ticket or add comments. The activity log records system events and admin notes only.
 - Search is a case-insensitive substring match on the title. It doesn't use a text index, which is fine at this scale.
-- No live demo is deployed.
+- The live demo uses free hosting: the backend sleeps when idle, so the first request after a quiet period is slow.
