@@ -224,3 +224,6 @@ The layout is responsive: on phones the ticket table switches to stacked cards a
 - Users can't reopen a resolved ticket or add comments. The activity log records system events and admin notes only.
 - Search is a case-insensitive substring match on the title. It doesn't use a text index, which is fine at this scale.
 - The live demo uses free hosting: the backend sleeps when idle, so the first request after a quiet period is slow.
+
+## AI assistance disclosure
+I used an AI coding assistant (Claude by Anthropic) heavily for this project. I chose the technology stack and designed the database schema, and I reviewed, ran and tested the application. I am happy to demonstrate it, walk through the code and make changes during the interview.
